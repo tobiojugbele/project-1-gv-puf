@@ -74,3 +74,13 @@ This project analyzes observed Original Medicare spending, not an insurer’s cl
 
 ## 📄 License
 Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
+
+## ❓ Business Questions, Results & Insurer Actions
+
+| Business Question | Key Result | What Insurers Can Do Differently | Proof |
+| :--- | :--- | :--- | :--- |
+| **Q1: Where is spending highest?** | TX and OH lead total facility volume; annual spend divided by 12 sets PMPM baselines, while small counties show high random noise. | Use credibility-weighted regional baselines instead of reacting to single-year spikes in low-volume counties. | `analytical_queries.sql` |
+| **Q2: What drives spend growth?** | Multiplicative decomposition splits 4.5% spend growth into **4.5% utilization frequency** and **0.0% unit cost severity**. | Shift focus from unit-price fee schedule haggling toward utilization review and preventative care management. | `trend_decomposition.py` |
+| **Q3: How reliable are small areas?** | Partial credibility weighting ($Z = n / (n + 50)$) stabilizes counties under 100 beneficiaries by pulling outliers toward the national mean. | Standardize credibility constants ($k$) across rating cells using holdout validation years before pricing local products. | `regression_analysis.py` |
